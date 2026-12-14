@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $f(n)$ be the largest size of a subset $A\\subseteq\\{1,\\ldots,n\\}$ with the following property.",
+      "id": "extremum-en",
+      "lean_fragment": "let f : ℕ → ℕ := fun n =>\n    let admissible : ℕ → Prop := fun k =>\n      ∃ A ⊆ Set.Icc 1 n, ForkFree A ∧ A.ncard = k\n    letI : DecidablePred admissible := fun k => Classical.propDecidable (admissible k)\n    Nat.findGreatest admissible n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个正整数 $n$，令 $f(n)$ 为满足下列性质的子集 $A\\subseteq\\{1,\\ldots,n\\}$ 的最大基数。",
+      "id": "extremum-zh",
+      "lean_fragment": "let f : ℕ → ℕ := fun n =>\n    let admissible : ℕ → Prop := fun k =>\n      ∃ A ⊆ Set.Icc 1 n, ForkFree A ∧ A.ncard = k\n    letI : DecidablePred admissible := fun k => Classical.propDecidable (admissible k)\n    Nat.findGreatest admissible n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There are no pairwise distinct elements $a,b,c\\in A$ with both $a\\mid b$ and $a\\mid c$. A set with this property is called fork-free.",
+      "id": "fork-en",
+      "lean_fragment": "let ForkFree : Set ℕ → Prop := fun A =>\n    ∀ a ∈ A, ({b | b ∈ A \\ {a} ∧ a ∣ b} : Set ℕ).Subsingleton",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "不存在两两不同的元素 $a,b,c\\in A$，使得 $a\\mid b$ 与 $a\\mid c$ 同时成立。称满足这一性质的集合为无分叉集合。",
+      "id": "fork-zh",
+      "lean_fragment": "let ForkFree : Set ℕ → Prop := fun A =>\n    ∀ a ∈ A, ({b | b ∈ A \\ {a} ∧ a ∣ b} : Set ℕ).Subsingleton",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "As $n\\to\\infty$ through the positive integers, does the sequence $f(n)/n$ converge to an irrational real number?",
+      "id": "limit-en",
+      "lean_fragment": "∃ l : ℝ, Filter.Tendsto (fun n : ℕ => (f n : ℝ) / (n : ℝ))\n    Filter.atTop (nhds l) ∧ Irrational l",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "当正整数 $n\\to\\infty$ 时，数列 $f(n)/n$ 是否收敛到一个无理数？",
+      "id": "limit-zh",
+      "lean_fragment": "∃ l : ℝ, Filter.Tendsto (fun n : ℕ => (f n : ℝ) / (n : ℝ))\n    Filter.atTop (nhds l) ∧ Irrational l",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8a083a3ab3f037f30ab8cd5445104eab2ffb5234",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition states the exact finite maximization and asks for one real number that is both a limit of the resulting ratios and irrational.",
+      "credit": "Paul Erdős posed the question as recorded by Richard K. Guy. Guy credits D. J. Kleitman with the example at 29, Kenneth Lebensold established bounds for large arguments, and the Formal Conjectures Authors recorded the Lean proposition. Nathan McNew's divisor-graph theorem yields existence of the limit.",
+      "motivation": "The question asks whether the largest fraction one can keep from an initial interval of positive integers, while each chosen integer divides at most one other chosen integer, approaches an irrational value.",
+      "statement": "As $n\\to\\infty$ through the positive integers, does the sequence $f(n)/n$ converge to an irrational real number?",
+      "title": "Irrationality of the limiting density of largest fork-free sets in Erdős Problem 1062"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题明确给出有限集合的整除限制及最大基数，并要求同一实数同时是密度数列的极限和无理数。",
+      "credit": "Paul Erdős 提出本问，Richard K. Guy 在第三版书中记录。Guy 记述了 D. J. Kleitman 在 n 等于二十九时的例子。Kenneth Lebensold 给出充分大时的上下界，Formal Conjectures 作者记录了 Lean 命题。Nathan McNew 的整除图定理可推出极限存在。",
+      "motivation": "从一至任意正整数的区间选取尽可能多的数，使每个所选数至多整除另一个所选数。Erdős 问最大可选比例是否收敛到无理数。",
+      "statement": "当正整数 $n\\to\\infty$ 时，数列 $f(n)/n$ 是否收敛到一个无理数？",
+      "title": "Erdős 第 1062 题中最大无分叉集合的密度极限是否为无理数"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-053627-2AB0-ForkFreeSetsHaveAnIrrationalLimitingDensity",
+  "review_scope": {
+    "boundary_cases": "n 为零时，Icc 1 0 为空，极值为零，Lean 的实数商在这一点也等于零。自然数趋于无穷时最终有 n ≥ 1，所以正整数题面与整个自然数索引的 Tendsto 等价。",
+    "correspondence": {
+      "conclusion": "问全数列的实数比值是否收敛到无理实数，由一个存在量词联结趋向与无理性。任意一方的正式证明都必须针对同一冻结命题。",
+      "correspondence": "管理回读修订 3 的两种语言与冻结稿逐字段相同，管理 Lean 表达式包裹后与 Target.lean 字节一致。KaTeX 0.19.1 的严格模式渲染每种语言 8 处公式，其中题面 2 处、假设 6 处。",
+      "definitions": "每个正整数 n 对应一至 n 中无分叉子集的最大基数。无分叉要求任何所选元素都至多整除一个不同的所选元素。",
+      "hypotheses": "唯一可行性条件是有限区间的包含关系和集合内部的原向整除限制。两个语言均明示三元组的两两不同。",
+      "reviewer": "site-review-EGXVCJNlz-32z-z0OKZDBFUkDDrCcy98fjWCaSKsu6s",
+      "scope": "本条对应 B24 的原向第二问。B24 的原向精确极值首问、对偶精确极值及参数大于二的广义对偶有各自范围。来源分类为数论和 Erdős 问题，form 与 targetRegistration.kind 均为 open-question。",
+      "source_statement": "Richard K. Guy《Unsolved Problems in Number Theory》第三版，Springer，2004，B24 印本第 124 页开头第二问。公开节选原句为 Erdős also asks if lim f(n)/n is irrational. 2004 年为引文版本年份，首次提问年份待考。https://books.google.com/books?id=1AP2CEGxTkgC&pg=PA124&vq=Lebensold"
+    },
+    "dependencies": "Target.lean 导入 Mathlib 并内联两个定义。固定 Formal Conjectures 修订第 35 至 50 行供语义对照。来源审核取证以固定文本和目标字节为准，题仓的必需 CI 与同一运行和尝试编号的产物负责本站验收。",
+    "domains": "索引 n 与候选基数 k 为自然数，集合 A 及其成员均来自正整数有限区间。实数除法对自然数进行显式强制转换，极限参数为实数。",
+    "nonvacuity": "空集对每个索引均可行，正索引的单点集也可行。有界搜索确能取到最大基数。全集在 n 至少为三时因 1、2、3 分叉，约束会改变极值。",
+    "preparer": "site-publication-8a083a3ab3f037f30ab8cd5445104eab2ffb5234",
+    "reviewer": "site-review-EGXVCJNlz-32z-z0OKZDBFUkDDrCcy98fjWCaSKsu6s",
+    "source_sha256": "48619a78d90e2e4b0323e3f0ffd1da385a3e8954643624a24f2606735f8176df",
+    "target_digest": "0e26d94073429dd314e1c375d28dc6d91559bdfdedbb2f13d6bebeeeb98a5328"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Part B, Problem B24, printed page 124, opening paragraph, second question",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the question recorded by Richard K. Guy. Guy reports a finite example due to D. J. Kleitman, and Kenneth Lebensold proved bounds for the extremal function for large arguments. The Formal Conjectures authors recorded the corresponding Lean statement.",
+    "revision": "8a083a3ab3f037f30ab8cd5445104eab2ffb5234",
+    "sha256": "48619a78d90e2e4b0323e3f0ffd1da385a3e8954643624a24f2606735f8176df"
+  },
+  "source_digest": "48619a78d90e2e4b0323e3f0ffd1da385a3e8954643624a24f2606735f8176df",
+  "sources": {
+    "README.md": {
+      "sha256": "48619a78d90e2e4b0323e3f0ffd1da385a3e8954643624a24f2606735f8176df"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n(let ForkFree : Set ℕ → Prop := fun A =>\n    ∀ a ∈ A, ({b | b ∈ A \\ {a} ∧ a ∣ b} : Set ℕ).Subsingleton\n  let f : ℕ → ℕ := fun n =>\n    let admissible : ℕ → Prop := fun k =>\n      ∃ A ⊆ Set.Icc 1 n, ForkFree A ∧ A.ncard = k\n    letI : DecidablePred admissible := fun k => Classical.propDecidable (admissible k)\n    Nat.findGreatest admissible n\n  ∃ l : ℝ, Filter.Tendsto (fun n : ℕ => (f n : ℝ) / (n : ℝ))\n    Filter.atTop (nhds l) ∧ Irrational l)\n)\n",
+    "state": "preparing",
+    "target_digest": "0e26d94073429dd314e1c375d28dc6d91559bdfdedbb2f13d6bebeeeb98a5328"
+  },
+  "target_id": "proposition"
+}
