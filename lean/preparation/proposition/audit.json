@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n 为一时单点集可行并达到一。补入的 n 为零时闭区间为空，极值为零，正整数尾部的极值不受影响。",
+      "clause": "extremum-en",
+      "conclusion": "每个可行基数至多 n，所以 Nat.findGreatest 搜索至 n 即覆盖全部候选，并返回全局最大的可行基数。",
+      "definitions": "Set.Icc 1 n 含上下端点，恰为一至 n 的自然数。A.ncard 在这个有限区间的子集上给出通常的基数。",
+      "dependencies": "上界来自有限包含关系以及一至 n 共有 n 个元素。局部 Classical.propDecidable 为候选谓词提供可判定性。",
+      "hypotheses": "可行集合必须同时满足 A ⊆ Set.Icc 1 n、ForkFree A 和 A.ncard = k，三个约束作用在同一集合。",
+      "nonvacuity": "空集对每个 n 都给出可行基数零。正整数 n 至少允许单点集合，候选搜索既有见证也有上界。",
+      "quantifiers": "极值函数对任意自然数索引 n 定义。对固定 n 和候选自然数 k，存在量词选择一个集合 A 作为 k 可达到的见证。",
+      "scope_and_credit": "对应 Guy 第三版 B24 开头对 f 的定义和固定 Formal Conjectures 第 38 至 42 行。此处的极值函数供第二问使用，第一问要求确定函数值。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "上端点 n 包含在区间内，下端点为一，因此自然数零永远不能成为所选集合的成员。",
+      "clause": "extremum-zh",
+      "conclusion": "若集合符合条件，它的基数就是一个搜索候选。反过来，返回的基数有符合条件的集合见证，因为零已可行。",
+      "definitions": "“最大基数”指按 A.ncard 取最大可行值。Lean 的有界搜索对基数做极值化，允许有多个同样大的集合。",
+      "dependencies": "有限区间使 Set.ncard 表示实际的元素数。Nat.findGreatest 的搜索上界由区间基数保证，可行性由空集保证。",
+      "hypotheses": "中文将后接段落定义的无分叉性质施加于所选子集。Lean 以 ForkFree A 明确接入该条件，同时用自然数区间限制 A。",
+      "nonvacuity": "例如 n 为三时，集合 {2,3} 达到二，而全集含一整除二和三的分叉。因此 f(3) 为二，限制实际影响极值。",
+      "quantifiers": "中文的“对每个正整数”覆盖所有正索引。每个索引可以用不同的集合实现最大值，目标没有要求一个集合适用于所有 n。",
+      "scope_and_credit": "中文重述了 Guy 第 124 页给定的同一个有限极值问题所用定义。KaTeX 将子集符号、花括号及省略号都显示在正确位置。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空集和单点集满足条件。对单点中心去掉自身尤其关键，因自然数总整除自己。对两点集，每个中心至多有一个其他候选。",
+      "clause": "fork-en",
+      "conclusion": "若有题面所禁的三元组，则 b 与 c 同属过滤集合却互异。若过滤集合不为 Subsingleton，则可取两名不同成员组成被禁三元组。",
+      "definitions": "过滤集合先取 A 去掉 {a}，再保留被 a 整除的 b。该集合至多一个元素与无分叉定义等价。",
+      "dependencies": "集合差与单点集表达‘其他’，成员的合取表达来自同一集合且被整除。Subsingleton 只用相等判定成员数至多一的性质。",
+      "hypotheses": "中心 a 必须属于 A，候选 b 与 c 也属于 A 且各自不同于 a。Lean 中 a ∣ b 的方向是 a 整除 b。",
+      "nonvacuity": "对 {1,2,3}，中心一的过滤集合有二和三，因此违反要求。对 {2,3}，每个中心的过滤集合为空。",
+      "quantifiers": "对 A 中每个 a 都检查同一个性质。Subsingleton 对集合中的任意 b、c 要求相等，因此排除两名不同的其他成员。",
+      "scope_and_credit": "Guy B24 的措辞是 no member of which divides two others。固定 Formal Conjectures 第 33 至 36 行把原向条件写成同一逻辑。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "如 A 为 {2,3,6}，二与三各只有六一个其他倍数，六没有其他倍数，因此 A 通过本题条件，尽管六同时有两个其他约数。",
+      "clause": "fork-zh",
+      "conclusion": "Lean 保留中文题面的原向整除条件。检验的是每个中心在 A 中的其他倍数至多一个。Guy 另问的是每个元素的其他约数至多一个。",
+      "definitions": "中文的“同时成立”对应在同一个中心 a 下找两个成员。每个过滤成员都满足属于 A、异于 a 以及 a 整除它。",
+      "dependencies": "Set 的集合差和单点集保证候选倍数不同于中心。自然数上的整除和 Subsingleton 给出双向等价所需的全部关系。",
+      "hypotheses": "A 的全部元素受一至 n 的区间限制。过滤条件不要求 b 与 c 之间有任何整除关系，两者只共享中心 a。",
+      "nonvacuity": "如 A 为 {2,4,6}，中心二具有四与六两个不同的其他倍数，正好触发题面排除的情况。",
+      "quantifiers": "中文禁止存在两两不同的 a、b、c。固定任意属于 A 的 a 之后，Lean 用 b 与 c 的必然相等排除其余两个独立而互异的选择。",
+      "scope_and_credit": "中文表述与 Guy 的原向定义及 Erdős Problems 第 1062 题的三元组写法一致。对偶与广义对偶各自有原文定位。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean 序列在零处取实数的零除法约定值零。因为最终有 n ≥ 1，有限的前缀变化不能影响 Tendsto。",
+      "clause": "limit-en",
+      "conclusion": "证明原命题给出收敛且极限无理的肯定答复。否证原命题证明没有无理实数极限，按逻辑可由发散或在已收敛时证明极限有理得到。",
+      "definitions": "商的分子 f n 和分母 n 均先转为实数。nhds l 给出实数通常的邻域过滤器，Irrational l 表示 l 不属于有理数在实数中的像。",
+      "dependencies": "实数的通常拓扑保证极限唯一。McNew 的分量求和定理可给出收敛性，目标中的 Irrational 仍是单独的数学义务。",
+      "hypotheses": "序列由无分叉集合的极值函数唯一确定。目标正文不要求先假设它收敛，两项性质由同一个实数见证。",
+      "nonvacuity": "Lebensold 的正下界与小于一的上界把任何极限限制到一个内部实区间。区间内既有有理数也有无理数，界本身不能回答第二问。",
+      "quantifiers": "存在一个固定实数 l，同时满足整条自然数序列趋于 l 和 l 为无理数。Tendsto 作用于自然数的 atTop，包含所有充分大的索引。",
+      "scope_and_credit": "对应 Erdős 由 Guy 记录的第二问。Formal Conjectures 固定修订第 49 至 51 行给出同一正向命题，证明体为 sorry。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "目标未指定极限的数值或小数展开。有限样本及初始项可改变各项数值，却不能单独决定极限或它的有理性。",
+      "clause": "limit-zh",
+      "conclusion": "正向目标要求存在无理极限。先知极限存在时，由实极限唯一性，目标的否定等价于这个极限为有理数。",
+      "definitions": "“收敛到”是实数商的通常数列极限。Lean 的 nhds l 与 atTop 保留同一拓扑及索引方向，和 KaTeX 显示的 n→∞ 一致。",
+      "dependencies": "限制到充分大的索引使两种索引约定等价。形式目标仅导入 Mathlib，其陈述不调用外部论文的结论或 Formal Conjectures 的占位声明。",
+      "hypotheses": "中文题面在正整数上考察每个 n 的最大基数所给的商。由于这些索引构成自然数中的一个尾部，Lean 可以直接用自然数类型。",
+      "nonvacuity": "对正 n 可取区间从 ⌊n/3⌋+1 到 n。区间内每个元素的其他倍数至多可能是其两倍，因此比值至少为三分之二。",
+      "quantifiers": "中文的“一个无理数”量化单个实极限 l。先固定 l，再对每个正的误差阈值取足够大的起点，适用于该起点以后的全部自然数。",
+      "scope_and_credit": "此句仅对应 B24 第二问。McNew 的已核定理能用于存在性，Lebensold 的已核摘要给出界，二者给出的结论都未决定极限的有理性。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a036821a004281158dae0c6bb961eee1fa43defe00d85cbe39ab7d0f4187671a",
+  "repository": "lean4human/L4H-20261214-053627-2AB0-ForkFreeSetsHaveAnIrrationalLimitingDensity",
+  "reviewer_operation": "site-review-EGXVCJNlz-32z-z0OKZDBFUkDDrCcy98fjWCaSKsu6s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原始核读登记定位到 Google Books 第三版 PA124 的三个固定节选。B24 节选给出 f 的定义和原向首问，Lebensold 节选给出 Erdős 的无理性原句和充分大时的界，irrational 节选接着列出对偶问题。Springer 的章节书目确认出版年份和章节 DOI，第三版公开节选给出 B24 的题名和归属。T. F. Bloom 的 Erdős Problems 第 1062 题独立列出原向两问，当前题只覆盖第二问。Guy 记录 Kleitman 在 n=29 的例子，Lebensold 的出版元数据及摘要确认 1977 年第 56 卷第 3 期第 291 至 294 页和 0.6725≤f(n)/n≤0.6736 的充分大范围。该引文定位到出版方登记的摘要，也是本次核读 Lebensold 结论的范围。冻结 Formal Conjectures 修订 9bc65daced6ad17f08f3fada894af359ce75c38b 的 Erdos1062.erdos_1062.parts.ii 于第 49 至 51 行以 sorry 结束，文件头标明 Apache-2.0。该文件实际写出的区间下界证明只证明 f(n) 的下界，Lebensold 界的 Lean 声明同样以 sorry 结束。这里另外核读了 Nathan McNew 的 arXiv:1808.04923v2 第 2 节定理 3 及脚注 1。令 M(a,n) 为区间 [a,n] 中同样的最大基数，并令 M(n+1,n)=0。加入 a 所得差值 M(a,n)−M(a+1,n) 在 0 与 1 之间，因为原集合仍可用，且从新最优集合删除 a 仍然无分叉。每个被禁三元组都在同一整除图连通分量，所以最大基数按分量相加。删除 a 只影响 a 所在分量，差值由该带根分量决定。脚注允许按统一缩放识别分量，缩放保留整除方向，因而满足定理前提。差值从 a=1 至 n 求和恰为 f(n)，取定理 3 中 0<ε<1，得到 f(n)=Cn+o(n)，故极限存在。该推论未给出 C 的有理性。已核材料中无覆盖整个冻结目标的外部证明或否证，四条管理引文的原问、索引、部分界和形式陈述用途相符。来源按 2004 版的原问登记 open-question，本站 proved 或 disproved 须有固定题仓、PR 和提交的必需 CI 与同次交付回执。https://books.google.com/books?id=1AP2CEGxTkgC&pg=PA124&vq=Lebensold https://doi.org/10.1007/978-0-387-26677-0_3 https://www.erdosproblems.com/1062 https://doi.org/10.1002/sapm1977563291 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/1062.lean#L49 https://arxiv.org/html/1808.04923v2#Thmtheorem3",
+  "source_digest": "48619a78d90e2e4b0323e3f0ffd1da385a3e8954643624a24f2606735f8176df",
+  "target_id": "proposition"
+}
