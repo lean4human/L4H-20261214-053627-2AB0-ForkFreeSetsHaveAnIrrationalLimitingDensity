@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-053627-2AB0-ForkFreeSetsHaveAnIrrationalLimitingDensity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "0e26d94073429dd314e1c375d28dc6d91559bdfdedbb2f13d6bebeeeb98a5328",
+      "source": {
+        "revision": "9da930d98046f91cc00cd9cab1f4778496fd500e",
+        "path": "README.md",
+        "sha256": "bea13ad2ffc0cd577926644e0940cc80df8a22dac5c78c1e19120c0de66fc3b5",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Part B, Problem B24, printed page 124, opening paragraph, second question",
+        "prior_credit": "Paul Erdős posed the question recorded by Richard K. Guy. Guy reports a finite example due to D. J. Kleitman, and Kenneth Lebensold proved bounds for the extremal function for large arguments. The Formal Conjectures authors recorded the corresponding Lean statement."
+      },
+      "reading": {
+        "en": {
+          "statement": "As $n\\to\\infty$ through the positive integers, does the sequence $f(n)/n$ converge to an irrational real number?",
+          "title": "Irrationality of the limiting density of largest fork-free sets in Erdős Problem 1062",
+          "value": "The formalization makes the divisibility restriction, the finite maximization and convergence to an irrational real number explicit."
+        },
+        "zh": {
+          "statement": "当正整数 $n\\to\\infty$ 时，数列 $f(n)/n$ 是否收敛到一个无理数？",
+          "title": "Erdős 第 1062 题中最大无分叉集合的密度极限是否为无理数",
+          "value": "形式化明确了整除限制、有限集合的最大基数，以及密度数列收敛到无理数的要求。"
+        }
+      }
+    }
+  }
 }
